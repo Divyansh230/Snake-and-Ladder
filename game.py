@@ -10,40 +10,53 @@ class Player:
         self.name = name
         self.position=0
 
-player=Player('Player1')
-print('Snake and Ladder Game started')
-print(f'Player1 position is {player.position}')
-
-
-dice_count=0
-while player.position < 100:
-    ## Roling the Dice
+def roll_dice(position,name):
     dice=random.randint(1,6)
-    print(f'Player1 rolled the dice and got {dice}')
+    print(f'{name} rolled the dice and got {dice}')
 
-    dice_count+=1
-
-    ## Checking for options
     option=random.randint(0,2)
 
     if option == NO_PLAY:
         print("No Play")
-        print("Player stays at:", player.position)
+        print(f'{name} stays at: {position}')
 
     elif option == LADDER:
         print("Ladder")
-        if player.position + dice > 100:
+        if position + dice > 100:
             pass
-        player.position += dice
-        print("Player moved to:", player.position)
+        position += dice
+        print(f'{name} moved to: {position}')
 
     elif option == SNAKE:
         print("Snake")
-        player.position -= dice
+        position -= dice
 
-        if player.position < 0:
-            player.position = 0
+        if position < 0:
+            position = 0
 
-        print("Player moved to:", player.position)
+        print(f'{name} moved to: {position}')
 
-print(f'Player1 has reached the 100 position at {dice_count} dice rolls')
+    return position
+
+
+player1,player2=Player('Player1'),Player('Player2')
+
+dice_count=0
+while player1.position < 100 and player2.position < 100:
+
+    player1.position=roll_dice(player1.position,player1.name)
+    dice_count+=1
+
+    if player1.position == 100:
+        print(f'{player1.name} wins the game!')
+        break
+
+    player2.position=roll_dice(player2.position,player2.name)
+    dice_count+=1
+
+    if player2.position == 100:
+        print(f'{player2.name} wins the game!')
+        break
+
+print(f'Total dice rolls: {dice_count}')
+
