@@ -46,4 +46,4 @@ while player.position < 100:
 
         print("Player moved to:", player.position)
 
-print(f'Player1 reached position 100 in {dice_count} dice rolls')
+print(f'Player1 has reached the 100 position at {dice_count} dice rolls')
