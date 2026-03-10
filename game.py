@@ -32,6 +32,8 @@ while player.position < 100:
 
     elif option == LADDER:
         print("Ladder")
+        if player.position + dice > 100:
+            pass
         player.position += dice
         print("Player moved to:", player.position)
 
